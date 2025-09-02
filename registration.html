@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Login | Health Care</title>
+    <link rel="stylesheet" href="reglog.css">
+    <script src="scriptrl.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Health Care</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="registration.html" class="active">Registration</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Registration Form -->
+    <div class="form-container" id="register-form">
+        <center><h2>REGISTER</h2></center>
+        <form action="registration.php" method="post" onsubmit="return validateRegistration()">
+            <input type="text" id="first_name" name="first_name" placeholder="First Name" required>
+            <input type="text" id="last_name" name="last_name" placeholder="Last Name" required>
+            <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <input type="tel" id="contact" name="contact" placeholder="Contact Number" required>
+            <textarea id="address" name="address" placeholder="Address" required></textarea>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-container hidden" id="login-form">
+        <center><h2>LOGIN</h2></center>
+        <form action="login.php" method="post">
+            <input type="email" id="login-email" name="email" placeholder="Email" required>
+            <input type="password" id="login-password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>
+            Don't have an account? <a href="#" onclick="showRegister()">Register here</a> | 
+            <a href="logout.php" class="logout-link">Logout</a>
+        </p>
+        
+    </div>
+
+    <!-- Error Message Display -->
+    <div id="error-message" class="error-message"></div>
+
+    <script>
+        // Function to check URL query parameters
+        function getQueryParam(param) {
+            let urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+    
+        // Show login form if "showLogin=true" is in the URL
+        window.onload = function() {
+            if (getQueryParam("showLogin") === "true") {
+                showLogin(); // Call the function to switch to the login form
+            }
+        };
+
+        function showLogin() {
+            document.getElementById("register-form").classList.add("hidden");
+            document.getElementById("login-form").classList.remove("hidden");
+        }
+
+        function showRegister() {
+            document.getElementById("login-form").classList.add("hidden");
+            document.getElementById("register-form").classList.remove("hidden");
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors</title>
+    <link rel="stylesheet" href="doctors.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Health Care</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html" class="active">Doctors</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>MEET OUR TEAM EXPERTS</h1>
+        <div class="doctors">
+            <div class="doctor-card">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.Mp0CxvXOMEYjzXBXAXmq_gHaHa&pid=Api&P=0&h=180"alt="">
+                <h3>Dr.PRAKASH</h3>
+                <p>Cardiologist</p>
+                <button class="know-more" onclick="openPopup
+                ( 'Dr. Prakash','He is a leading Cardiologist with over 10 years of experience.He specializes in diagnosing and treating heart diseases. Expert in performing complex cardiac procedures and surgeries. Provides personalized care for hypertension and heart failure. Published multiple research papers in cardiology. Dedicated to promoting heart health and wellness.')">Know More</button>
+                <button class="book-appointment" onclick="openAppointmentForm('Dr. Prakash')">Book Appointment</button>
+            </div>
+            <div class="doctor-card">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.ADpkiHRta4KsXkdye6a8IwHaHa&pid=Api&P=0&h=180" alt="">
+                <h3>Dr.LAVANYA</h3>
+                <p>Neurologist</p>
+                <button class="know-more" onclick="openPopup('Dr. Lavanya', 
+                'She is a Neurologist specializing in brain and nervous system disorders.She has vast experience in treating migraines, epilepsy, and stroke. Uses advanced neuroimaging techniques for accurate diagnosis. Offers rehabilitation programs for neurological recovery. Conducts research on neurodegenerative diseases. Passionate about improving mental and cognitive health.')">Know More</button>
+                <button class="book-appointment" onclick="openAppointmentForm('Dr. Lavanya')">Book Appointment</button>
+            </div>
+            <div class="doctor-card">
+                <img src="https://tse4.mm.bing.net/th?id=OIP.uJtsMwK0nLlO7B9SuB1lMwHaH5&pid=Api&P=0&h=180" alt="">
+                <h3>Dr.RAMESH</h3>
+                <p>Orthopedic Surgeon</p>
+                <button class="know-more" onclick="openPopup('Dr. Ramesh', 
+                'He is a highly skilled Orthopedic Surgeon. Specializes in joint replacement, fractures, and spine surgeries.Uses minimally invasive techniques for quick recovery. Provides treatment plans for arthritis and sports injuries. Member of various national and international orthopedic associations. Focuses on improving patient mobility and quality of life.')">Know More</button>
+                <button class="book-appointment" onclick="openAppointmentForm('Dr. Ramesh')">Book Appointment</button>
+            </div>
+            <div class="doctor-card">
+                <img src="https://tse2.mm.bing.net/th?id=OIP.TmUMeYdBxwalD1LD5qLQkgHaHa&pid=Api&P=0&h=180" alt="">
+                <h3>Dr.MANASA</h3>
+                <p>Dermatologist</p>
+                <button class="know-more" onclick="openPopup('Dr. Manasa', 
+                'She is an experienced Dermatologist specializing in skincare.Expert in treating acne, eczema, and skin allergies.Performs cosmetic procedures like laser treatments and Botox. Offers skin cancer screenings and early detection methods. Regularly publishes research on skincare innovations. Dedicated to enhancing skin health and aesthetics.')">Know More</button>
+                <button class="book-appointment" onclick="openAppointmentForm('Dr. Manasa')">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup" onclick="closePopup()">
+        <div class="popup-content" onclick="event.stopPropagation();">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+            <p id="popup-description"></p>
+        </div>
+    </div>
+
+    <!-- JavaScript Code (Inside the HTML file) -->
+    <script>
+        // Function to redirect to appointment page with doctor name
+        function openAppointmentForm(doctorName) {
+            window.location.href = "book_appointment.html?doctor=" + encodeURIComponent(doctorName);
+        }
+
+        // Function to open doctor details popup
+        function openPopup(title, description) {
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-description').innerText = description;
+            document.getElementById('popup').style.display = "flex";
+        }
+
+        // Function to close popup
+        function closePopup() {
+            document.getElementById('popup').style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>

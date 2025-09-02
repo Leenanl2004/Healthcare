@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Health Care</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Health Care</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html" class="active">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Feedback Sidebar -->
+    <div class="sidebar">
+        <button class="feedback-button" onclick="location.href='feedback1.html'">Feedback</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <section class="contact-section">
+            <center><h2>CONTACT US</h2></center>
+            <center><p><h3>If you have any questions, feel free to reach out to us.</h3></p></center>
+
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contact-form" action="contact.php" method="POST">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+                
+                
+                <p id="form-message" class="hidden"></p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Your trusted partner in health and wellness.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>LinkedIn</p>
+                    <p>YouTube</p>
+                    <p>Facebook</p>
+                    <p>Instagram</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: contact@healthcare.com</p>
+                    <p>Phone: +123 456 7890</p>
+                    <p>Address: 123 Health Street, Wellness City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <h3>&copy; 2025 Health Care. All rights reserved.</h3>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Link JavaScript File -->
+    <script src="contactscript.js"></script>
+
+</body>
+</html>

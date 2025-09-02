@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="book_appointment.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Health Care</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Book an Appointment</h2>
+        <form id="appointmentForm" action="book_appointment1.php" method="POST">
+            <input type="text" name="first_name" placeholder="First Name" required>
+            <input type="text" name="last_name" placeholder="Last Name" required>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="email" name="email" placeholder="Enter Email ID" required>
+            <select id="doctor_name" name="doctor_name" required>
+                <option value="">Select Doctor</option>
+                <option value="Dr. Prakash">Dr. Prakash</option>
+                <option value="Dr. Lavanya">Dr. Lavanya</option>
+                <option value="Dr. Ramesh">Dr. Ramesh</option>
+                <option value="Dr. Manasa">Dr. Manasa</option>
+            </select>
+            <input type="date" name="appointment_date" required>
+            <input type="tel" name="contact_number" placeholder="Enter Contact Number" required>
+            <textarea name="address" placeholder="Enter Address" required></textarea>
+            <textarea name="disease_description" placeholder="Disease Description" required></textarea>
+            <button type="submit">Book Appointment</button>
+        </form>
+        
+    </div>
+
+    <!-- Popup Confirmation Message -->
+    <div id="popup" class="popup" style="display: none;">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h2>Appointment Booked Successfully!</h2>
+            <p>Your appointment has been recorded.</p>
+            <button class="close-popup-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to get query parameter value
+        function getQueryParam(param) {
+            let urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Autofill the doctor's name when the page loads
+        window.onload = function() {
+            let doctorName = getQueryParam("doctor");
+            if (doctorName) {
+                let doctorSelect = document.getElementById("doctor_name");
+                for (let option of doctorSelect.options) {
+                    if (option.value === doctorName) {
+                        option.selected = true;
+                        break;
+                    }
+                }
+            }
+        };
+
+        // Show popup after successful form submission
+        function showPopup() {
+            document.getElementById("popup").style.display = "block";
+            return false; // Prevent actual form submission (For testing)
+        }
+
+        // Close popup function
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>

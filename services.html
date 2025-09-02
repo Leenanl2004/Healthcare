@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services</title>
+    <link rel="stylesheet" href="aboutdservices.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Health Care</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html" class="active">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="registration.html">Registration</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div id="service">
+        <div class="head">
+            <h1>SERVICES</h1>
+        </div>
+        <div class="service">
+            <div class="serviceCard" onclick="openPopup('Chest and Respiratory', 'We provide advanced respiratory treatments including asthma, COPD, and lung infections.')">
+                <img src="https://img.freepik.com/premium-photo/3d-xray-image-human-healthy-chest-mri-pulmonary-disease-include-pneumonia-asthma-copd-tb-lung-cancer-respiratory-tract-infection-generative-ai_39665-508.jpg" alt="">
+                <h3>CHEST AND RESPIRATORY</h3>
+            </div>
+            <div class="serviceCard" onclick="openPopup('Laboratory', 'Our laboratory offers precise diagnostic testing for various medical conditions.')">
+                <img src="https://tse3.mm.bing.net/th?id=OIP.984sqT9oTvkdRgT-oJ6vuwHaEK&pid=Api&P=0&h=180" alt="">
+                <h3>LABORATORY</h3>
+            </div>
+            <div class="serviceCard" onclick="openPopup('Physiotherapy', 'We provide rehabilitation and pain management for muscle and joint injuries.')">
+                <img src="https://kdahweb-static.kokilabenhospital.com/kdah-2019/slider/15799610459478.jpg" alt="">
+                <h3>PHYSIOTHERAPY</h3>
+            </div>
+            <div class="serviceCard" onclick="openPopup('Nutrition', 'Our nutritionists help create customized diet plans for a healthy lifestyle.')">
+                <img src="https://tse4.mm.bing.net/th?id=OIP.v9UYX1cpFVHZoq1L_XihlAAAAA&pid=Api&P=0&h=180" alt="">
+                <h3>NUTRITION</h3>
+            </div>
+            <div class="serviceCard" onclick="openPopup('Ambulance', 'Our 24/7 ambulance service ensures fast emergency medical transport.')">
+                <img src="https://tse1.mm.bing.net/th?id=OIP.5S2kNbj-4-Kc-2BRpkHAYwHaE8&pid=Api&P=0&h=180" alt="">
+                <h3>AMBULANCE</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup" onclick="closePopup()">
+        <div class="popup-content" onclick="event.stopPropagation();">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+            <p id="popup-description"></p>
+        </div>
+    </div>
+
+    <script>
+        function openPopup(title, description) {
+            let popup = document.getElementById('popup');
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-description').innerText = description;
+            popup.style.display = "flex"; // Ensure the popup is visible
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = "none";
+        }
+    </script>
+
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+            text-align: center;
+            width: 300px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+
+</body>
+</html>

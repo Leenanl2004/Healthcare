@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+    background-color: #f4f4f4;
+    color: black;
+    padding-top: 20px; /* Prevents content from being hidden behind the fixed navbar */
+}
+
+/* Navigation Bar */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: black;
+    color: white;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    height: 70px;
+    padding: 0 20px;
+    z-index: 1000;
+}
+
+/* Logo & Title */
+.header {
+    display: flex;
+    align-items: center;
+}
+
+.header img {
+    height: 50px;
+    margin-right: 15px;
+}
+
+.header h1 {
+    font-size: 22px;
+    text-align: center;
+}
+
+
+/* Navigation List */
+ul {
+    display: flex;
+    list-style: none;
+    margin-left: auto;
+    gap: 10px; /* Adds spacing between navbar items */
+}
+
+/* Navigation Links */
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px; /* Increases padding for spacing */
+    display: block; /* Ensures background applies correctly */
+    transition: background 0.3s ease, border-radius 0.3s ease;
+}
+
+/* Navbar Active & Hover State */
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: #4CAF50;
+    border-radius: 10px;
+}
+
+#line
+{
+    position: absolute;
+    top: 10px;
+    left: 100px;
+    font-size: 40px;
+    color:black;
+    width: 700px;
+    text-indent: 10px;
+    font-weight: bold;
+    word-spacing: 15px;
+    
+}
+
+
+/* Home Image */
+.home {
+    width: 100%;
+    max-width: 1700px;
+    display: block;
+    margin: auto;
+    padding-top: 55px; /* Ensures image isn't covered by navbar */
+    
+}
+
+.home img {
+    width: 100%;
+    display: block;
+}
+
+.description {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size:larger;
+    position: absolute;
+    top: 40%; /* Center vertically */
+    text-align: center;
+    color: black; /* Make text visible on dark areas */
+}
+
+.description h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.description p {
+    font-size: 18px;
+}
+
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    text-align: center;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+}
+
+
+
+
+/* Footer Styles */
+footer {
+    background-color: black;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.footer-section {
+    flex: 1;
+    max-width: 250px;
+    text-align: left;
+}
+
+.footer-section h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.footer-section p, .footer-section ul {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #edf0f2;
+}
+
+
+/* App Store & Google Play Logos */
+.app-logos {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.app-logos img {
+    width: 120px;
+    height: auto;
+    transition: transform 0.3s ease-in-out;
+}
+
+.app-logos img:hover {
+    transform: scale(1.1);
+    
+}
+
+/* Style Footer Links */
+.footer-section a {
+    color: #fbfaf7;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    margin-top: 20px;
+    border-top: 1px solid white;
+    padding-top: 15px;
+    font-size: 14px;
+}
